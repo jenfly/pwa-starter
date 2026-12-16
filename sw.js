@@ -1,4 +1,4 @@
-const CACHE_NAME = "pwa-starter-v2";
+const CACHE_NAME = "pwa-starter-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -22,7 +22,7 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+          keys.filter((key) => key.startsWith("pwa-starter-") && key !== CACHE_NAME).map((key) => caches.delete(key))
         )
       )
   );
